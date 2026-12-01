@@ -692,11 +692,16 @@ void ShaderRecompiler::recompile(const AluInstruction& instr)
                             // collapsed to index 0, because there src1 is a TEMP and
                             // the constant at src2 is the FIRST constant, slot 0.
                             //
-                            // src3 (the scalar constant sources) is left on slot 0,
-                            // which is what this always did: no case has been measured
-                            // for it and guessing would change shaders nothing has
-                            // shown to be wrong.
-                            const bool secondConstant = (operand == VECTOR_1) && !instr.src1Select;
+                            // src3 (VECTOR_2 and the scalar sources) follows the same
+                            // count: slot 1 as soon as src1 or src2 is a constant too.
+                            // Leaving it on slot 0 dropped the a0 of the third operand
+                            // of that same `cnd`, materialHookups: every band of a
+                            // wheel then read band 0's material, so SPOKE A's material
+                            // showed on SPOKE B and on the LIP.
+                            const bool secondConstant =
+                                operand == VECTOR_0 ? false
+                                : operand == VECTOR_1 ? !instr.src1Select
+                                : !instr.src1Select || !instr.src2Select;
                             const bool relative = secondConstant ? instr.const1Relative
                                                                  : instr.const0Relative;
                             regFormatted = fmt::format("{}({}{})", constantName,
