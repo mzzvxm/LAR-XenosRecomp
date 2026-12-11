@@ -14,9 +14,8 @@
 // (the rank below), for the usages the shader uses. Two shaders may give one
 // usage different locations: whoever builds a pipeline numbers the inputs of
 // the pipeline's vertex shader by the same rule, from the shader's list of
-// vertex elements (the renderer does: src/gpu/vertex_locations.h of LARecomp,
-// which has the same table and a test that checks the same numbers as
-// vertex_locations_test.cpp here).
+// vertex elements (LARecomp uses this header in its renderer and tests all
+// subsets against the same numbering).
 //
 // Only the SPIR-V uses the numbers. DXIL matches inputs by semantic name and
 // index, and the compiler ignores [[vk::location]] there, so the DXIL of a
